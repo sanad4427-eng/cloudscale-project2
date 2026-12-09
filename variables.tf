@@ -11,7 +11,7 @@ variable "location" {
 }
 
 variable "docker_image" {
-  description = "Docker Hub image to run (placeholder until the app image is ready)"
+  description = "Docker Hub image of the CloudScale app"
   type        = string
   default     = "alzubairalojali/cloudscale-app:v1"
 }
