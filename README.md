@@ -62,6 +62,7 @@ All Azure resources created by Terraform carry these tags:
 | `outputs.tf` | 4 outputs: `resource_group_name`, `public_ip`, `fqdn`, `app_url` |
 | `.gitignore` | Keeps `.terraform/`, `*.tfstate`, `*.tfstate.*`, `crash.log`, `terraform.tfvars` out of Git |
 | `.github/workflows/terraform.yml` | CI/CD pipeline: plan on PR, apply on push after approval |
+| `docs/architecture.svg` | Architecture diagram used in this README |
 
 ## Docker: build and push the image
 
