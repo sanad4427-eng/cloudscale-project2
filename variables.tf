@@ -13,7 +13,7 @@ variable "location" {
 variable "docker_image" {
   description = "Docker Hub image to run (placeholder until the app image is ready)"
   type        = string
-  default     = "nginx:alpine"
+  default     = "alzubairalojali/cloudscale-app:v1"
 }
 
 variable "dns_label" {
