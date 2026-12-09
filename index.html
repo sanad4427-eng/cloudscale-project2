@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudScale | Project 2</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121a2b;
+      --line: #22304a;
+      --text: #e6ecf5;
+      --muted: #93a3bd;
+      --accent: #3b9eff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 40px 32px;
+    }
+    .brand {
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    h1 { font-size: 32px; margin: 8px 0 12px; line-height: 1.2; }
+    p.lead { color: var(--muted); font-size: 17px; }
+    .message {
+      margin: 28px 0;
+      padding: 20px;
+      border-left: 4px solid var(--accent);
+      background: rgba(59, 158, 255, 0.08);
+      border-radius: 8px;
+      font-size: 18px;
+    }
+    h2 {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    ul.team {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    ul.team li {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    ul.team strong { display: block; font-size: 17px; }
+    ul.team span { color: var(--muted); font-size: 14px; }
+    ul.stack {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    ul.stack li {
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">CloudScale</div>
+    <h1>Containerized web app on Azure Container Instances</h1>
+    <p class="lead">
+      Built with Docker, provisioned with Terraform and deployed through a
+      GitHub Actions pipeline with a manual approval gate.
+    </p>
+
+    <div class="message">
+      Hello from <strong>Sanad Hewadi</strong> and <strong>Alzubair Alojali</strong>!
+      This page is served by our own Docker image running on Azure.
+    </div>
+
+    <h2>Team</h2>
+    <ul class="team">
+      <li><strong>Sanad Hewadi</strong><span>Student ID 4427</span></li>
+      <li><strong>Alzubair Alojali</strong><span>Student ID 4426</span></li>
+    </ul>
+
+    <h2>Stack</h2>
+    <ul class="stack">
+      <li>Docker (nginx:alpine)</li>
+      <li>Docker Hub</li>
+      <li>Terraform</li>
+      <li>Azure Container Instances</li>
+      <li>GitHub Actions</li>
+    </ul>
+
+    <footer>Project 2: Infrastructure as Code with Terraform and Azure ACI</footer>
+  </main>
+</body>
+</html>
