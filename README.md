@@ -31,7 +31,7 @@ As the DevOps engineers we:
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     dev["Developer<br/>(VS Code + Docker Desktop)"]
 
     subgraph hub["Docker Hub (public)"]
