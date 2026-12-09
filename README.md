@@ -30,50 +30,16 @@ As the DevOps engineers we:
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    dev["Developer<br/>(VS Code + Docker Desktop)"]
+![Architecture diagram: Docker, Docker Hub, GitHub Actions, Terraform remote state and Azure Container Instance](docs/architecture.svg)
 
-    subgraph hub["Docker Hub (public)"]
-        img["alzubairalojali/cloudscale-app:v1<br/>nginx:alpine + index.html, port 80"]
-    end
+Flow:
 
-    subgraph gh["GitHub: sanad4427-eng/cloudscale-project2"]
-        repo["Code<br/>Dockerfile, index.html,<br/>providers.tf, main.tf,<br/>variables.tf, outputs.tf"]
-        secrets["Repository secrets<br/>ARM_CLIENT_ID, ARM_CLIENT_SECRET,<br/>ARM_TENANT_ID, ARM_SUBSCRIPTION_ID"]
-        subgraph wf["GitHub Actions: terraform.yml"]
-            plan["Job: Terraform Plan<br/>on pull_request to main<br/>init, validate, plan"]
-            gate{{"production environment<br/>manual approval"}}
-            apply["Job: Terraform Apply<br/>on push to main<br/>init, apply"]
-        end
-    end
-
-    subgraph azure["Microsoft Azure (subscription)"]
-        sp["Service Principal<br/>role: Contributor"]
-        subgraph staterg["terraform-state-rg"]
-            sa[("Storage account tfstatesanad1148<br/>container: tfstate<br/>blob: cloudscale-project2.tfstate")]
-        end
-        subgraph rg["sanad-zubair-proj2-aci-rg (germanywestcentral)"]
-            aci["Container Instance<br/>sanad-zubair-proj2-aci<br/>Linux, 0.5 vCPU, 1 GB<br/>public IP + DNS label sanad-zubair-proj2"]
-        end
-    end
-
-    user(["User browser"])
-
-    dev -- "docker build / docker push" --> img
-    dev -- "git push branch + pull request" --> repo
-    repo --> plan
-    repo -- "merge to main" --> gate --> apply
-    secrets -. "ARM_* env vars" .-> plan
-    secrets -. "ARM_* env vars" .-> apply
-    plan -- "authenticate" --> sp
-    apply -- "authenticate" --> sp
-    plan <-->|"read state + lock"| sa
-    apply <-->|"read/write state + lock"| sa
-    apply -- "create / update" --> rg
-    aci -- "pull image" --> img
-    user -- "HTTP :80<br/>sanad-zubair-proj2.germanywestcentral.azurecontainer.io" --> aci
-```
+1. The developer builds the image with Docker and pushes it to the public Docker Hub repository.
+2. The developer pushes a branch and opens a pull request. GitHub Actions runs **Job 1: Terraform Plan**.
+3. When the PR is merged, the push to `main` starts **Job 2: Terraform Apply**, which waits in the `production` environment for manual approval.
+4. Both jobs log in to Azure as the service principal using the `ARM_*` repository secrets and keep the Terraform state in the `tfstatesanad1148` storage account.
+5. The apply creates or updates the resource group `sanad-zubair-proj2-aci-rg` and the container instance `sanad-zubair-proj2-aci`.
+6. ACI pulls `alzubairalojali/cloudscale-app:v1` from Docker Hub and serves it on port 80 at the public IP and DNS name.
 
 All Azure resources created by Terraform carry these tags:
 
