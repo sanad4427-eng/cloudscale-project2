@@ -107,7 +107,7 @@ az storage container create --name tfstate --account-name tfstatesanad1148
 ### 2. Service principal for GitHub Actions (one time)
 
 ```bash
-az ad sp create-for-rbac --name "github-actions-cloudscale" --role Contributor \
+az ad sp create-for-rbac --name "<SP_NAME>" --role Contributor \
   --scopes /subscriptions/<SUBSCRIPTION_ID>
 ```
 
@@ -359,7 +359,7 @@ terraform apply
 1. Create a service principal with the Contributor role on the subscription:
 
    ```bash
-   az ad sp create-for-rbac --name "github-actions-cloudscale" --role Contributor \
+   az ad sp create-for-rbac --name "<SP_NAME>" --role Contributor \
      --scopes /subscriptions/<SUBSCRIPTION_ID>
    ```
 
@@ -473,6 +473,8 @@ az container show -g sanad-zubair-proj2-aci-rg -n sanad-zubair-proj2-aci \
 ```
 
 Open `http://<public-ip>` or http://sanad-zubair-proj2.germanywestcentral.azurecontainer.io.
+
+> **Note:** Azure Container Instances does not keep a static public IP. When Azure restarts or moves the container group, it gets a new IP (the screenshot below was taken at `http://72.144.188.193`; the IP has changed since). The DNS name **http://sanad-zubair-proj2.germanywestcentral.azurecontainer.io** always points to the current IP, so use it to open the app.
 
 **Screenshot 7: The containerized web app in the browser**
 
